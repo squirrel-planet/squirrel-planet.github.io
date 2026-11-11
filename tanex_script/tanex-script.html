@@ -681,6 +681,34 @@
             font-size: 0.85rem;
         }
 
+        .doc-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .docs-intro {
+            color: var(--text-secondary);
+            margin: 0 0 2.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .docs-intro a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--primary-dim);
+        }
+
+        .docs-intro a:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        .docs-cta {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
         /* ===== Footer ===== */
         .footer {
             border-top: 1px solid var(--border);
@@ -847,7 +875,7 @@
                     </div>
                     <div class="code-card-body">
                         <span class="kw">import</span> <span class="str">"standard"</span>;<br>
-                        <span class="fn">output</span>(<span class="str">"Hello World"</span>);
+                        <span class="fn">standard.output</span>(<span class="str">"Hello World"</span>);
                     </div>
                 </div>
                 <div class="code-card">
@@ -862,11 +890,11 @@
                     <div class="code-card-body">
                         <span class="kw">import</span> <span class="str">"standard"</span>;<br>
                         fib = [*n] =&gt; {<br>
-                        &nbsp;&nbsp;<span class="fn">if</span>(n &lt;= <span class="num">2</span>, {<br>
+                        &nbsp;&nbsp;<span class="fn">standard.if</span>(n &lt;= <span class="num">2</span>, {<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">$</span><span class="num">1</span>;<br>
                         &nbsp;&nbsp;}, {<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;i = <span class="num">0</span>; a = <span class="num">1</span>; b = <span class="num">1</span>;<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">while</span>({ <span class="fn">$</span>i &lt; n; }, {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">standard.while</span>({ <span class="fn">$</span>i &lt; n; }, {<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t = b; b = a + b; a = t;<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;});<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">$</span>a;<br>
@@ -888,7 +916,7 @@
                         pi = <span class="num">3.14</span>;<br>
                         r = <span class="num">5</span>;<br>
                         area = pi * (r * r);<br>
-                        <span class="fn">output</span>(<span class="str">"Area: "</span> + <span class="fn">to_string</span>(area));
+                        <span class="fn">standard.output</span>(<span class="str">"Area: "</span> + <span class="fn">to_string</span>(area));
                     </div>
                 </div>
             </div>
@@ -898,8 +926,9 @@
     <section id="docs" class="docs-section">
         <div class="container">
             <h2 class="section-title">文档资源</h2>
+            <p class="docs-intro">打开我们的 <a href="doc/doc.html">在线文档</a>，直接查看渲染后的内容（只读预览，支持打开本地 .md 与导出 HTML）。</p>
             <div class="docs-grid">
-                <div class="doc-card">
+                <a class="doc-card" href="doc/doc.html">
                     <div class="doc-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
@@ -907,8 +936,8 @@
                     </div>
                     <h3>快速入门</h3>
                     <p>十分钟上手 Tanex Script</p>
-                </div>
-                <div class="doc-card">
+                </a>
+                <a class="doc-card" href="doc/doc.html">
                     <div class="doc-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
@@ -916,8 +945,8 @@
                     </div>
                     <h3>语言参考</h3>
                     <p>完整的语法和标准库文档</p>
-                </div>
-                <div class="doc-card">
+                </a>
+                <a class="doc-card" href="doc/doc.html">
                     <div class="doc-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
@@ -925,8 +954,8 @@
                     </div>
                     <h3>API 参考</h3>
                     <p>内置函数与类型系统详解</p>
-                </div>
-                <div class="doc-card">
+                </a>
+                <a class="doc-card" href="doc/doc.html">
                     <div class="doc-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -934,7 +963,10 @@
                     </div>
                     <h3>教程</h3>
                     <p>从零开始的实战教程</p>
-                </div>
+                </a>
+            </div>
+            <div class="docs-cta">
+                <a href="doc/doc.html" class="btn btn-primary">打开在线文档查看器</a>
             </div>
         </div>
     </section>
@@ -950,7 +982,7 @@
                     </svg>
                 </div>
                 <div class="info">
-                    <h3>Tanex Script v1.0.0</h3>
+                    <h3>Tanex Script Beta-1.2.3</h3>
                     <p>适用于 Python 3.11+ · <strong>下载 .zip 文件，解压后使用</strong></p>
                 </div>
             </a>

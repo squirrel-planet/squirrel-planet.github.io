@@ -70,6 +70,9 @@
             position: relative;
             z-index: 1;
             padding: 180px 50px 120px;
+            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
             overflow: hidden;
         }
 
@@ -706,6 +709,91 @@
             }
         }
 
+        /* ===== 矮屏适配: 屏幕高度不大时压缩 hero 顶部留白与字号, 保证 subtitle/code 完整可见 ===== */
+        @media (max-height: 700px) {
+            .hero {
+                padding: 110px 50px 70px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+                margin-bottom: 16px;
+            }
+
+            .hero-brand {
+                font-size: 4.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+                margin-bottom: 24px;
+            }
+
+            .hero-code {
+                padding: 40px 44px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-height: 520px) {
+            .hero {
+                padding: 80px 40px 50px;
+            }
+
+            .hero-title {
+                font-size: 1.9rem;
+                margin-bottom: 10px;
+            }
+
+            .hero-brand {
+                font-size: 3.4rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.05rem;
+                margin-bottom: 16px;
+            }
+
+            .hero-code {
+                padding: 24px 28px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== 窄屏+矮屏组合: 内容纵向堆叠时进一步压缩, 避免 hero 超高把 philosophy 过早带入首屏 ===== */
+        @media (max-width: 768px) and (max-height: 700px) {
+            .hero {
+                padding: 70px 24px 40px;
+            }
+
+            .hero-content {
+                gap: 24px;
+                padding: 0;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+                line-height: 1.35;
+            }
+
+            .hero-brand {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 16px;
+                line-height: 1.5;
+            }
+
+            .hero-code {
+                padding: 16px 20px;
+                font-size: 0.8rem;
+                line-height: 1.6;
+            }
+        }
+
         @media (max-width: 768px) {
             .footer-content {
                 grid-template-columns: 1fr;
@@ -1113,6 +1201,140 @@
             .project-card .tag { font-size: 0.6rem; }
             .project-card .project-features li { font-size: 0.7rem; }
         }
+
+        /* ===== Rotate Hint: 手机竖屏窄屏时提示旋转到横屏 ===== */
+        .rotate-hint {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #0f172a;
+            color: #ffffff;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            text-align: center;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            overflow: hidden;
+            overscroll-behavior: none;
+            box-sizing: border-box;
+        }
+
+        .rotate-hint__icon {
+            width: 96px;
+            height: 96px;
+            animation: rotate-hint-spin 1.6s ease-in-out infinite;
+        }
+
+        @keyframes rotate-hint-spin {
+            0%,
+            20% {
+                transform: rotate(0deg);
+            }
+
+            60%,
+            80% {
+                transform: rotate(90deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .rotate-hint__title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin: 0;
+        }
+
+        .rotate-hint__subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.72);
+            margin: 0;
+        }
+
+        /* 触发条件: 竖屏 + 窄屏(≤768px) */
+        @media (orientation: portrait) and (max-width: 768px) {
+            body {
+                overflow: hidden;
+            }
+
+            .rotate-hint {
+                display: flex;
+            }
+
+            /* 隐藏底层内容, 防止点击与 Tab 焦点进入底层 */
+            body>.loader,
+            body>.nav,
+            body>#particles,
+            body>#smooth-wrapper {
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* ===== 屏幕过小: 提示屏幕大小不支持 ===== */
+        .rotate-hint__text-unsupported {
+            display: none;
+        }
+
+        @media (max-width: 320px) {
+            body {
+                overflow: hidden;
+            }
+
+            .rotate-hint {
+                display: flex;
+            }
+
+            .rotate-hint__text-default {
+                display: none;
+            }
+
+            .rotate-hint__text-unsupported {
+                display: block;
+            }
+
+            /* 隐藏底层内容, 防止点击与 Tab 焦点进入底层 */
+            body>.loader,
+            body>.nav,
+            body>#particles,
+            body>#smooth-wrapper {
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* ===== 屏幕过扁: 宽度 ≥ 2.2 倍高度(宽/高 ≥ 2.2)时提示屏幕大小不支持 ===== */
+        @media (min-aspect-ratio: 11/5) {
+            body {
+                overflow: hidden;
+            }
+
+            .rotate-hint {
+                display: flex;
+            }
+
+            .rotate-hint__text-default {
+                display: none;
+            }
+
+            .rotate-hint__text-unsupported {
+                display: block;
+            }
+
+            /* 隐藏底层内容, 防止点击与 Tab 焦点进入底层 */
+            body>.loader,
+            body>.nav,
+            body>#particles,
+            body>#smooth-wrapper {
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
     </style>
     <script type="importmap">
         {
@@ -1122,6 +1344,22 @@
             }
         }
     </script>
+    <style>
+        /* ===== 黑橙扩散背景层 (projects 卡片背后) ===== */
+        .bg-burst {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            backface-visibility: hidden;
+            will-change: transform;
+        }
+        .projects-section { background: transparent; }
+    </style>
 </head>
 
 <body>
@@ -1783,6 +2021,72 @@
                     setTimeout(function (self) { self.classList.remove('clicked'); }, 400, this);
                 });
             });
+        }
+    </script>
+
+    <!-- Rotate Hint: 手机竖屏窄屏时提示旋转到横屏 -->
+    <div class="rotate-hint" id="rotate-hint" role="alert" aria-label="请横屏使用">
+        <svg class="rotate-hint__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2.5" />
+            <line x1="10.5" y1="18" x2="13.5" y2="18" />
+        </svg>
+        <div class="rotate-hint__text-default">
+            <p class="rotate-hint__title">请横屏使用</p>
+            <p class="rotate-hint__subtitle">以获得更好体验</p>
+        </div>
+        <div class="rotate-hint__text-unsupported">
+            <p class="rotate-hint__title">屏幕大小不支持</p>
+            <p class="rotate-hint__subtitle">请使用更大尺寸的设备访问</p>
+        </div>
+    </div>
+
+    
+
+
+    <script type="module">
+        import gsap from "gsap";
+        import { ScrollTrigger } from "gsap/ScrollTrigger";
+        gsap.registerPlugin(ScrollTrigger);
+
+        const proj = document.querySelector(".projects-section");
+        if (proj) {
+            const BASE_R = 100;
+            // 卡片区滚动时，背景由深蓝过渡到橙，再回到深蓝 —— 与橙/黑卡片相反
+            const specs = [
+                { color: "#090d17", start: "top bottom", end: "top 45%" },
+                { color: "#ff6b00", start: "top 45%", end: "top top" }
+            ];
+            const bursts = specs.map(function (s) {
+                const b = document.createElement("div");
+                b.className = "bg-burst";
+                b.style.backgroundColor = s.color;
+                document.body.appendChild(b);
+                return b;
+            });
+            function maxDist(cx, cy) {
+                return Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+            }
+            function place(b) {
+                gsap.set(b, { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, xPercent: -50, yPercent: -50 });
+            }
+            bursts.forEach(function (b, i) {
+                place(b);
+                gsap.set(b, { scale: 0, force3D: true });
+                gsap.to(b, {
+                    scale: function () { return maxDist(window.innerWidth * 0.5, window.innerHeight * 0.5) / BASE_R; },
+                    ease: "none",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: proj,
+                        start: specs[i].start,
+                        end: specs[i].end,
+                        scrub: 0.5,
+                        invalidateOnRefresh: true,
+                        onRefresh: function () { place(b); }
+                    }
+                });
+            });
+            window.addEventListener("resize", function () { bursts.forEach(place); ScrollTrigger.refresh(); });
         }
     </script>
 </body>
