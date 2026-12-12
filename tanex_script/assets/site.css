@@ -1388,7 +1388,7 @@ svg {
 }
 
 .code-view {
-  min-height: 300px;
+  min-height: 340px;
   margin: 0;
   padding: 20px;
   overflow-x: auto;

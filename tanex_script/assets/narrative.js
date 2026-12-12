@@ -121,9 +121,49 @@
         }
       }
 
-      if (mobile || reduce) {
+      // 窄屏：品牌大标题常驻，用滚动淡入代替不做的 pin 叙事
+      if (mobile) {
+        var revealTargets = [head].concat(bodyBits);
+        if (terminal) revealTargets.push(terminal);
+
+        // 清掉宽屏时间轴留下的内联样式，交给 CSS 与滚动观察控制
+        gsap.set(revealTargets, { clearProps: "opacity,visibility,transform" });
+        gsap.set([layerA, layerB], { clearProps: "opacity,visibility,transform" });
+        if (sub) gsap.set(sub, { clearProps: "opacity,visibility,transform" });
+        if (cue) gsap.set(cue, { clearProps: "opacity,visibility,transform" });
+
+        function revealAll() {
+          revealTargets.forEach(function (el) { el.classList.add("is-revealed"); });
+        }
+
+        if (reduce || !("IntersectionObserver" in window)) {
+          revealAll();
+          return;
+        }
+
+        inner.classList.add("story-reveal-armed");
+
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+        return function () {
+          revealObserver.disconnect();
+          inner.classList.remove("story-reveal-armed");
+          revealTargets.forEach(function (el) { el.classList.remove("is-revealed"); });
+        };
+      }
+
+      if (reduce) {
         measure();
-        showFinal(!mobile);
+        showFinal(true);
         return;
       }
 

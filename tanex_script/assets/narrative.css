@@ -184,8 +184,13 @@
     transform: none !important;
   }
 
-  /* 窄屏只保留新标题，旧标题层不参与布局 */
+  /* 窄屏保留品牌大标题作为首屏主视觉 */
   .story-head #storyA {
+    display: block;
+  }
+
+  /* 终态标语标题让位给品牌大标题 */
+  .story-head #storyB {
     display: none;
   }
 
@@ -236,10 +241,30 @@
   .story-cue {
     display: none;
   }
+
+  /* 滚动淡入：仅当 JS 就绪后由 .story-reveal-armed 启用，加载失败时内容仍可见 */
+  .story-inner.story-reveal-armed .story-head,
+  .story-inner.story-reveal-armed .story-body > *,
+  .story-inner.story-reveal-armed .story-terminal {
+    opacity: 0;
+    transition: opacity .55s ease;
+  }
+
+  .story-inner.story-reveal-armed .story-head.is-revealed,
+  .story-inner.story-reveal-armed .story-body > .is-revealed,
+  .story-inner.story-reveal-armed .story-terminal.is-revealed {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .story-cue i {
     animation: none;
+  }
+
+  .story-inner.story-reveal-armed .story-head,
+  .story-inner.story-reveal-armed .story-body > *,
+  .story-inner.story-reveal-armed .story-terminal {
+    transition: none;
   }
 }
