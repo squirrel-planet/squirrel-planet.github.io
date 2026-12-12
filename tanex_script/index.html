@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="description" content="Tanex Script 官网与完整中文文档：控制流是函数调用的脚本语言，源码 .tsuc，编译为 .tscc 字节码运行。">
+    <title>Tanex Script — 控制流就是函数调用的脚本语言 · 官网与文档</title>
+    <link rel="icon" href="assets/tanex-script.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/narrative.css">
+    <script src="assets/data.js" defer></script>
+    <script src="assets/app.js" defer></script>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/narrative.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+      <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m5 12-3 3 3 3"></path><path d="m9 18 3-3-3-3"></path></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></symbol>
+      <symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" x2="6.01" y1="16" y2="16"></line><line x1="10" x2="10.01" y1="16" y2="16"></line></symbol>
+      <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></symbol>
+      <symbol id="i-file-cog" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m3.2 12.9-.9-.4"></path><path d="m3.2 15.1-.9.4"></path><path d="M4.677 21.5a2 2 0 0 0 1.313.5H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v2.5"></path><path d="m4.9 11.2-.4-.9"></path><path d="m4.9 16.8-.4.9"></path><path d="m7.5 10.3-.4.9"></path><path d="m7.5 17.7-.4-.9"></path><path d="m9.7 12.5-.9.4"></path><path d="m9.7 15.5-.9-.4"></path><circle cx="6" cy="14" r="3"></circle></symbol>
+    </svg>
+
+    <div class="page">
+      <div class="noise" aria-hidden="true"></div>
+
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <a class="brand" href="#top" aria-label="Tanex Script 首页">
+              <img class="brand-mark" src="assets/logo.png" alt="" aria-hidden="true" width="32" height="32">
+              <span class="brand-name">Tanex Script</span>
+            </a>
+            <a class="version-pill" href="#changelog">v0.19.0</a>
+          </div>
+          <div class="header-right">
+            <nav class="main-nav" aria-label="站点导航">
+              <a class="nav-link" href="#demo">演示</a>
+              <a class="nav-link" href="#features">特性</a>
+              <a class="nav-link" href="#examples">示例</a>
+              <a class="nav-link" href="#reference-atlas">速查</a>
+              <a class="nav-link" href="#benchmarks">基准</a>
+              <a class="nav-link" href="#changelog">更新</a>
+            </nav>
+            <a class="docs-btn" href="#/docs">
+              <svg class="icon"><use href="#i-book"></use></svg>
+              文档
+            </a>
+            <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="home-view">
+        <section id="top" class="hero hero-narrative" aria-label="Tanex Script">
+          <div class="grid-bg" aria-hidden="true"></div>
+          <div class="radial-glow" aria-hidden="true"></div>
+
+          <div class="story" id="story">
+            <div class="story-stage">
+              <div class="story-inner">
+                <div class="story-head" id="storyHead">
+                  <div class="story-layer" id="storyA">
+                    <p class="story-line story-line-brand" data-fit>Tanex Script</p>
+                    <p class="story-sub" id="storySub">创新的编程语言，语法统一化，代码块一等公民，让编程更简洁、更优雅</p>
+                  </div>
+                  <h1 class="story-layer story-layer-b" id="storyB">
+                    <span class="story-line" data-fit>控制流是函数调用</span>
+                    <span class="story-line" data-fit>语法只有这些。</span>
+                  </h1>
+                </div>
+
+                <div class="story-body" id="storyBody">
+                  <a class="hero-chip" href="#changelog">
+                    <span class="dot"></span>
+                    v0.19.0 — 新增 cli / debug / xml 三个新模块
+                    <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                  </a>
+                  <p class="hero-subline">Tanex Script 是一门面向中文开发者的脚本语言。源码 .tsuc，编译成字节码 .tscc 再运行。没有 C 风格的控制结构：if、for、while 都是普通函数，代码块是值，语句只由分号结束。</p>
+
+                  <div class="install-box">
+                    <div class="install-tabs" role="tablist" aria-label="安装命令">
+                      <button class="tab is-active" type="button" role="tab" aria-selected="true">运行</button>
+                      <button class="tab" type="button" role="tab" aria-selected="false">编译</button>
+                      <button class="tab" type="button" role="tab" aria-selected="false">REPL</button>
+                    </div>
+                    <div class="install-command">
+                      <span class="prompt">$</span>
+                      <code>python main.py hello.tsuc</code>
+                      <button class="icon-btn bordered" type="button" aria-label="复制这条命令" data-copy-nearby data-toast="已复制安装命令">
+                        <svg class="icon"><use href="#i-copy"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="hero-actions">
+                    <a class="btn btn-secondary" href="#demo">
+                      看一次报错定位
+                      <svg class="icon"><use href="#i-arrow-down"></use></svg>
+                    </a>
+                    <a class="btn btn-signal" href="#/docs">
+                      <svg class="icon"><use href="#i-book"></use></svg>
+                      完整文档
+                      <svg class="icon"><use href="#i-arrow-right"></use></svg>
+                    </a>
+                  </div>
+                  <p class="hero-facts">0.19.0 Alpha · 21 个标准库模块 · .tscc 字节码 · 全中文文档</p>
+                </div>
+
+                <div class="story-terminal" id="storyTerminal">
+                  <div class="window terminal-window">
+                    <div class="window-bar">
+                      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <p class="window-title">~/work/ledgerline — zsh</p>
+                      <div class="window-actions" data-terminal-controls>
+                        <button class="icon-btn" type="button" aria-label="重放演示" data-terminal-replay>
+                          <svg class="icon"><use href="#i-replay"></use></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="terminal-body" data-terminal aria-live="off">
+                      <div class="terminal-lines">
+                        <div class="term-line term-cmd"><span class="term-pre"><span class="tone-muted">~/work/ledgerline</span><span class="tone-signal"> (main) </span><span class="tone-text">$ </span><span class="tone-text">python main.py ledger.tsuc</span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-cue" id="storyCue">
+              <span>向下滚动</span>
+              <i aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+
+        <section id="demo" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">真实输出</p>
+              <h2 class="section-title">报错指到第 4 行第 34 列。</h2>
+              <p class="section-intro">下面是一次真实的解释器输出：字符串和数字不能直接相加。解释器给出错误类型、调用链、行列号和一段代码帧；怎么改，由写代码的人决定。</p>
+            </div>
+
+            <div class="demo-grid">
+              <div class="window error-window">
+                <div class="window-bar">
+                  <svg class="icon muted"><use href="#i-file-code"></use></svg>
+                  <span class="window-file">ledger.tsuc</span>
+                  <span class="window-note">完整输出</span>
+                  <button class="icon-btn bordered push-right" type="button" aria-label="复制这段报错输出" data-copy-from="#error-output" data-toast="已复制这段报错输出">
+                    <svg class="icon"><use href="#i-copy"></use></svg>
+                  </button>
+                </div>
+                <div class="error-output" id="error-output" data-copy-lines>
+                  <div class="line"><span class="tone-signal">·</span><span class="tone-muted">已编译: ledger.tscc</span></div>
+                  <div class="line"><span class="tone-signal">·</span><span class="tone-muted">开始运行 ledger.tscc</span></div>
+                  <div class="line"><span class="tone-text">charge </span></div>
+                  <div class="line"><span class="tone-signal">·</span><span class="tone-del">运行时错误（type_error）</span></div>
+                  <div class="line"><span class="tone-muted">  ·回溯（调用链）</span></div>
+                  <div class="line"><span class="tone-muted">    ·文件: ledger.tsuc（顶层）</span></div>
+                  <div class="line"><span class="tone-muted">    ·文件: ledger.tsuc，第 17 行，in drain_queue</span></div>
+                  <div class="line"><span class="tone-faint">      ·drain_queue(due);</span></div>
+                  <div class="line"><span class="tone-muted">    ·文件: ledger.tsuc，第 9 行，in std.for</span></div>
+                  <div class="line"><span class="tone-faint">      ·  std.for(*job, queue, {</span></div>
+                  <div class="line"><span class="tone-muted">    ·文件: library/standard.tscl，第 61 行，in &lt;代码块&gt;</span></div>
+                  <div class="line"><span class="tone-muted">    ·文件: ledger.tsuc，第 10 行，in charge_invoice</span></div>
+                  <div class="line"><span class="tone-faint">      ·    charge_invoice(job);</span></div>
+                  <div class="line"><span class="tone-signal"> </span><span class="tone-text"> ·类型不支持运算: +</span></div>
+                  <div class="line"><span class="tone-muted">  ·文件: ledger.tsuc</span></div>
+                  <div class="line"><span class="tone-muted">  ·位置: 第 4 行，第 34 列</span></div>
+                  <div class="line"><span class="tone-faint">-代码</span></div>
+                  <div class="line"><span class="tone-faint">4 | </span><span class="tone-text">  standard_output &lt;&lt; </span><span class="tone-add">"charge "</span><span class="tone-text"> + invoice_id + </span><span class="tone-add">"\n"</span><span class="tone-muted">;</span></div>
+                  <div class="line"><span class="tone-faint">  |                                  </span><span class="tone-del">^^^^^^^^^^</span></div>
+                </div>
+              </div>
+
+              <aside class="note-panel">
+                <div class="note-head">
+                  <h3>这段输出怎么读</h3>
+                  <span>5 段</span>
+                </div>
+                <ul class="note-list">
+                  <li><p class="note-key">·运行时错误（type_error）</p><p class="note-desc">括号里是 13 个错误子类型之一。</p></li>
+                  <li><p class="note-key">·回溯（调用链）</p><p class="note-desc">从顶层一路列到出错的那一行，每帧带文件与行号。</p></li>
+                  <li><p class="note-key">·类型不支持运算: +</p><p class="note-desc">解释器给出的具体原因，不是猜测。</p></li>
+                  <li><p class="note-key">·位置: 第 4 行，第 34 列</p><p class="note-desc">精确到行列，可以直接在编辑器里跳过去。</p></li>
+                  <li><p class="note-key">-代码</p><p class="note-desc">代码帧加 ^ 记号，指到出错的表达式。</p></li>
+                </ul>
+                <p class="note-foot">退出码 1 · 编译通过，运行失败</p>
+              </aside>
+            </div>
+            <p class="footnote">以上 19 行与终端输出逐字一致；只有标准库那一帧的绝对路径写成了相对路径。</p>
+          </div>
+        </section>
+
+        <section id="docs-gateway" class="section section-glow">
+          <div class="radial-glow" aria-hidden="true"></div>
+          <div class="grid-bg faded" aria-hidden="true"></div>
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">文档</p>
+              <h2 class="section-title">62 篇中文文档，就在本站。</h2>
+              <p class="section-intro">完整文档就在这个站点里：教程、语言参考、标准库、扩展与嵌入、FAQ，站内链接直接跳转，全文可搜，离线也能看。</p>
+            </div>
+
+            <div class="gateway-grid">
+              <div class="gateway-card">
+                <p class="gateway-label"><svg class="icon"><use href="#i-book"></use></svg>Documentation</p>
+                <h3>从安装到运行时内部，一页不缺。</h3>
+                <p class="gateway-body">完整规范和首页在同一套导航下，点开任何一章都能读到正文、表格和代码示例，不用切换站点、也不用另开查看器。</p>
+                <div class="gateway-stats">
+                  <div><strong>62</strong><span>篇文档</span></div>
+                  <div><strong>11</strong><span>个章节</span></div>
+                  <div><strong>36.2 万</strong><span>字符 · 含代码</span></div>
+                </div>
+                <p class="gateway-stat-note">统计口径：62 篇 Markdown 全文 361,963 个字符，含代码示例、标记符号与空白；其中汉字约 5.4 万，正文以中文撰写。</p>
+                <div class="gateway-actions">
+                  <a class="btn btn-primary" href="#/docs">打开完整文档<svg class="icon"><use href="#i-arrow-right"></use></svg></a>
+                  <a class="inline-link" href="#/docs?f=tutorial%2Fintro.md">或从「快速上手」开始<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+                </div>
+              </div>
+
+              <a class="docs-preview" href="#/docs" aria-label="打开文档">
+                <div class="preview-bar">
+                  <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="preview-title">Tanex Script 文档 · 站内预览</span>
+                  <svg class="icon"><use href="#i-arrow-up-right"></use></svg>
+                </div>
+                <div class="preview-body">
+                  <div class="preview-side">
+                    <p>目录</p>
+                    <span>总览与索引</span>
+                    <span>教程</span>
+                    <span class="is-active">语言参考</span>
+                    <span>标准库</span>
+                    <span>安装与使用</span>
+                    <span>专题指南</span>
+                    <span>扩展与嵌入</span>
+                  </div>
+                  <div class="preview-main">
+                    <div class="preview-search"><svg class="icon"><use href="#i-book"></use></svg>搜索 62 篇文档…</div>
+                    <p class="preview-path">reference / types.md</p>
+                    <h4>类型系统</h4>
+                    <div class="preview-lines"><i></i><i></i><i></i></div>
+                    <div class="preview-code"><span class="tone-info">integer</span> / <span class="tone-info">number</span> / <span class="tone-info">string</span> / <span class="tone-info">list</span> / <span class="tone-info">code</span><br><span class="tone-signal">type_type</span> · 成员查找顺序 · 继承</div>
+                  </div>
+                </div>
+                <div class="preview-foot"><span>点击整块卡片进入文档站</span><span>→</span></div>
+              </a>
+            </div>
+
+            <div class="chapter-strip">
+              <a href="#/docs?f=tutorial%2Fintro.md"><span>快速上手</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+              <a href="#/docs?f=reference%2Findex.md"><span>语言参考</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+              <a href="#/docs?f=library%2Findex.md"><span>标准库</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+              <a href="#/docs?f=using%2Findex.md"><span>安装与使用</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+              <a href="#/docs?f=extending%2Findex.md"><span>扩展与嵌入</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+              <a href="#/docs?f=faq%2Findex.md"><span>常见问题</span><svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">为什么换过来</p>
+              <h2 class="section-title">为已经跑着的那套流程写的。</h2>
+              <p class="section-intro">在编辑器里、在提交前、在 CI 里，同一份语法、同一套诊断、同一个字节码产物。</p>
+            </div>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-zap"></use></svg>
+                <h3>控制流是函数，不是关键字</h3>
+                <p>if、for、while、cycle 都是普通函数，代码块是值，可以传参、可以返回。没有宏，也没有为某种写法开的特例。</p>
+                <span class="feature-stat">语法表 1 页</span>
+              </article>
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-drive"></use></svg>
+                <h3>先编译成字节码</h3>
+                <p>.tsuc 编译为 BSON + zlib 的 .tscc，运行时直接加载字节码。源码只解析一次，之后每次启动都跳过词法和语法。</p>
+                <span class="feature-stat">.tscc · BSON + zlib</span>
+              </article>
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-wand"></use></svg>
+                <h3>错误是一等值</h3>
+                <p>13 个错误子类型，| *e : {…} 在表达式层面捕获，&lt;- 抛出任意值。编译期错误和运行时错误分开报，不会混在一起。</p>
+                <span class="feature-stat">13 个错误子类型</span>
+              </article>
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-shield"></use></svg>
+                <h3>语法冻结在规范里</h3>
+                <p>1.0.0 基线起语法不再随手改。要改语法得先给迁移指南、过评审；旧程序在新解释器上必须照常跑。</p>
+                <span class="feature-stat">语义化版本</span>
+              </article>
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-keyboard"></use></svg>
+                <h3>自带 REPL 和 IDLE</h3>
+                <p>每条语句以分号结束就立刻执行；IDLE 里能一边写一边翻文档、看标准库源码，不用切窗口。</p>
+                <span class="feature-stat">python main.py -s</span>
+              </article>
+              <article class="feature-card">
+                <svg class="feature-icon"><use href="#i-file-cog"></use></svg>
+                <h3>文档全中文</h3>
+                <p>对标 Python 3.16 的章节结构：语言参考、标准库、教程、FAQ、废弃清单，站内链接校验到 0 失效。</p>
+                <span class="feature-stat">9 个章节</span>
+              </article>
+            </div>
+
+            <div class="feature-code">
+              <div class="feature-code-copy">
+                <h3>语法就这些，读完不用一小时。</h3>
+                <p>声明、赋值、函数、控制流、尝试结构、import，六样东西组成了整门语言。上面这段是可运行的完整程序。</p>
+              </div>
+              <div class="window code-window">
+                <div class="window-bar">
+                  <span class="window-file">ledger.tsuc</span>
+                  <button class="icon-btn bordered push-right" type="button" aria-label="复制这段代码" data-copy-from="#feature-code" data-toast="已复制：ledger.tsuc">
+                    <svg class="icon"><use href="#i-copy"></use></svg>
+                  </button>
+                </div>
+                <div class="code-body" id="feature-code" data-copy-lines>
+                  <div class="code-line"><span class="code-num">1</span><span class="code-text"><span class="tok-comment"># 一个完整的程序 #;</span></span></div>
+                  <div class="code-line"><span class="code-num">2</span><span class="code-text"><span class="tok-keyword">import</span> <span class="tok-string">"standard"</span> <span class="tok-operator">=</span> <span class="tok-punct">*</span>std<span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">3</span><span class="code-text"><span class="tok-keyword">import</span> <span class="tok-string">"maths"</span> <span class="tok-operator">=</span> <span class="tok-punct">*</span>math<span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">4</span><span class="code-text"> </span></div>
+                  <div class="code-line"><span class="code-num">5</span><span class="code-text"><span class="tok-operator">***</span> total <span class="tok-operator">=</span> <span class="tok-punct">[</span><span class="tok-punct">*</span>rows<span class="tok-punct">]</span> <span class="tok-operator">=&gt;</span> <span class="tok-punct">{</span></span></div>
+                  <div class="code-line"><span class="code-num">6</span><span class="code-text">  <span class="tok-punct">*</span> sum <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">7</span><span class="code-text">  <span class="tok-keyword">for</span><span class="tok-punct">(</span><span class="tok-punct">*</span>row<span class="tok-punct">,</span> rows<span class="tok-punct">,</span> <span class="tok-punct">{</span></span></div>
+                  <div class="code-line"><span class="code-num">8</span><span class="code-text">    sum <span class="tok-operator">=</span> sum <span class="tok-operator">+</span> row<span class="tok-punct">.</span>amount<span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">9</span><span class="code-text">  <span class="tok-punct">});</span></span></div>
+                  <div class="code-line"><span class="code-num">10</span><span class="code-text">  <span class="tok-operator">$</span> sum<span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">11</span><span class="code-text"><span class="tok-punct">};</span></span></div>
+                  <div class="code-line"><span class="code-num">12</span><span class="code-text"> </span></div>
+                  <div class="code-line"><span class="code-num">13</span><span class="code-text"><span class="tok-punct">*</span> rows <span class="tok-operator">=</span> <span class="tok-punct">[{</span><span class="tok-string">"amount"</span><span class="tok-punct">:</span> <span class="tok-number">1200</span><span class="tok-punct">},</span> <span class="tok-punct">{</span><span class="tok-string">"amount"</span><span class="tok-punct">:</span> <span class="tok-number">860</span><span class="tok-punct">}];</span></span></div>
+                  <div class="code-line"><span class="code-num">14</span><span class="code-text"><span class="tok-punct">*</span> result <span class="tok-operator">=</span> total<span class="tok-punct">(</span>rows<span class="tok-punct">)</span> <span class="tok-operator">|</span> <span class="tok-punct">*</span>e <span class="tok-punct">:</span> <span class="tok-punct">{</span></span></div>
+                  <div class="code-line"><span class="code-num">15</span><span class="code-text">  <span class="tok-operator">$</span> <span class="tok-string">"计算失败："</span> <span class="tok-operator">+</span> e<span class="tok-punct">.</span>what<span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">16</span><span class="code-text"><span class="tok-punct">} : { };</span></span></div>
+                  <div class="code-line"><span class="code-num">17</span><span class="code-text"> </span></div>
+                  <div class="code-line"><span class="code-num">18</span><span class="code-text"><span class="tok-keyword">if</span><span class="tok-punct">(</span>result <span class="tok-operator">&gt;</span> <span class="tok-number">0</span><span class="tok-punct">,</span> <span class="tok-punct">{</span></span></div>
+                  <div class="code-line"><span class="code-num">19</span><span class="code-text">  standard_output <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"合计 "</span> <span class="tok-operator">+</span> result <span class="tok-operator">+</span> <span class="tok-string">"\n"</span><span class="tok-punct">;</span></span></div>
+                  <div class="code-line"><span class="code-num">20</span><span class="code-text"><span class="tok-punct">});</span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="examples" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">示例</p>
+              <h2 class="section-title">三段代码，看完就懂这门语言。</h2>
+              <p class="section-intro">hello / fib / circle 三段程序。控制流是普通函数，代码块是值，语句只由分号结束——看完就能把这套规则走一遍。</p>
+            </div>
+
+            <div class="example-panel">
+              <div class="example-tabs" role="tablist" aria-label="示例代码">
+                <button class="tab is-active" type="button" role="tab" aria-selected="true">Hello World</button>
+                <button class="tab" type="button" role="tab" aria-selected="false">斐波那契</button>
+                <button class="tab" type="button" role="tab" aria-selected="false">面积计算</button>
+                <button class="icon-btn push-right" type="button" aria-label="重播输入动画" data-example-replay>
+                  <svg class="icon"><use href="#i-replay"></use></svg>
+                </button>
+              </div>
+              <div class="example-body" data-example-code>
+                <div class="window example-window">
+                  <div class="window-bar">
+                    <span class="window-file" data-example-file>hello.tsuc</span>
+                    <button class="icon-btn bordered push-right" type="button" aria-label="复制示例代码" data-example-copy>
+                      <svg class="icon"><use href="#i-copy"></use></svg>
+                    </button>
+                  </div>
+                  <pre class="code-view"><code data-example-view></code></pre>
+                </div>
+                <div class="example-note">
+                  <p class="example-label" data-example-label>Hello World</p>
+                  <p class="example-text" data-example-note>引入 standard 库，然后调用它的输出函数。没有 main，没有模板代码，第一行就是程序。</p>
+                  <p class="footnote">示例展示控制流函数与代码块的写法。模块引入、命名引入与可见性控制的完整规则见<a class="inline-link" href="#/docs?f=reference%2Fmodules.md">模块系统<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reference-atlas" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">速查</p>
+              <h2 class="section-title">语言全貌，一屏看完。</h2>
+              <p class="section-intro">类型、标准库、词法与运算符、命令行与文件后缀，四张表就把语言的外轮廓勾出来。每一张都能点进完整规范。</p>
+            </div>
+            <div class="atlas-tabs" role="tablist" aria-label="语言速查">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true">类型</button>
+              <button class="tab" type="button" role="tab" aria-selected="false">标准库</button>
+              <button class="tab" type="button" role="tab" aria-selected="false">词法</button>
+              <button class="tab" type="button" role="tab" aria-selected="false">工具</button>
+            </div>
+            <div class="atlas-panel" data-atlas-panel></div>
+          </div>
+        </section>
+
+        <section id="benchmarks" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">基准</p>
+              <div class="section-title-row">
+                <h2 class="section-title">编译一次，之后只加载字节码。</h2>
+                <span class="badge">示意数据</span>
+              </div>
+              <p class="section-intro">源码解析一次，编译产物直接加载。下图的数字是版式演示，不是实测值；接入自己的基准脚本后请替换。</p>
+            </div>
+
+            <div class="bench-stats">
+              <div><strong>0.4</strong><span class="unit">s</span><p>编译 1,240 行 .tsuc</p></div>
+              <div><strong>140</strong><span class="unit">ms</span><p>字节码冷启动</p></div>
+              <div><strong>21</strong><span class="unit">个</span><p>标准库模块，全部 .tsuc 实现</p></div>
+            </div>
+
+            <div class="bench-tabs" role="tablist" aria-label="基准类别">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true">编译耗时</button>
+              <button class="tab" type="button" role="tab" aria-selected="false">启动耗时</button>
+            </div>
+            <div class="bench-panel" data-bench-panel></div>
+            <p class="footnote">示意数据。本页是版式演示，图上的数字不是实测值，接入自己的基准脚本后请替换。测量口径：1,240 行 .tsuc，10 核笔记本，10 次取中位数；对比行是通用类别，不是具体产品。</p>
+          </div>
+        </section>
+
+        <section id="integrations" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">运行环境</p>
+              <h2 class="section-title">已经能跑的地方。</h2>
+              <p class="section-intro">安装包、源码构建、REPL、IDLE、嵌入 API，以及 .tsuc / .tscc / .tscl 三种文件后缀，都在同一套运行时里。</p>
+            </div>
+
+            <div class="integration-list">
+              <div class="integration-row">
+                <p class="integration-label">工具链</p>
+                <div class="chip-row">
+                  <span class="chip">Windows 安装包</span>
+                  <span class="chip">源码构建</span>
+                  <span class="chip">REPL</span>
+                  <span class="chip">IDLE 编辑器</span>
+                  <span class="chip">Python API 嵌入</span>
+                  <span class="chip">.tscc 字节码</span>
+                  <span class="chip">BSON 序列化</span>
+                  <span class="chip">JSON</span>
+                  <span class="chip">XML</span>
+                  <span class="chip">21 个标准库模块</span>
+                </div>
+              </div>
+              <div class="integration-row">
+                <p class="integration-label">文件类型</p>
+                <div class="chip-row">
+                  <span class="chip"><i class="dot"></i>.tsuc</span>
+                  <span class="chip"><i class="dot"></i>.tscc</span>
+                  <span class="chip"><i class="dot"></i>.tscl</span>
+                  <span class="chip">远程导入<em>默认关闭</em></span>
+                  <span class="chip">调试器<em>alpha</em></span>
+                  <span class="chip">并发<em>alpha</em></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="integration-command">
+              <code>python main.py -t='1 + 2;'</code>
+              <span>不写文件，直接编译并运行一段代码。</span>
+              <button class="icon-btn bordered" type="button" aria-label="复制这条命令" data-copy-nearby data-toast="已复制这条命令">
+                <svg class="icon"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="changelog" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">更新</p>
+              <h2 class="section-title">每个版本都写清楚改了什么。</h2>
+              <p class="section-intro">最近四个版本。破坏性变更很少，出现时一定附迁移说明。</p>
+            </div>
+
+            <ol class="timeline" data-changelog-visible>
+              <li class="timeline-item"><span class="timeline-dot is-latest"></span><div class="timeline-head"><span class="timeline-version">v0.19.0</span><span class="latest-badge">最新</span><span class="tag tag-feat">feat</span><span class="timeline-text">新增 cli / debug / xml 三个标准库模块；json 的解析与序列化修复。</span></div></li>
+              <li class="timeline-item"><span class="timeline-dot"></span><div class="timeline-head"><span class="timeline-version">v0.18.0</span><span class="tag tag-feat">feat</span><span class="timeline-text">io.encode 与二进制整数读写。</span></div></li>
+              <li class="timeline-item"><span class="timeline-dot"></span><div class="timeline-head"><span class="timeline-version">v0.17.0</span><span class="tag tag-feat">feat</span><span class="timeline-text">类型继承表 parents、多继承、类型匹配与匹配器。</span></div></li>
+              <li class="timeline-item"><span class="timeline-dot"></span><div class="timeline-head"><span class="timeline-version">v0.16.0</span><span class="tag tag-perf">perf</span><span class="timeline-text">CLI 新增 -o= 产物路径与 -m= 序列化格式。</span></div></li>
+            </ol>
+            <div data-changelog-hidden></div>
+            <button class="timeline-toggle" type="button" aria-expanded="false" data-changelog-toggle>展开 4 个更早版本<svg class="icon"><use href="#i-chevron-down"></use></svg></button>
+          </div>
+        </section>
+
+        <section id="resources" class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">资源</p>
+              <h2 class="section-title">按自己的节奏读下去。</h2>
+              <p class="section-intro">想先跑起来、想读规范、想查 API，或者需要一份常见问题清单，都可以从这里进入。</p>
+            </div>
+
+            <div class="resource-grid">
+              <a class="resource-card" href="#/docs?f=tutorial%2Fintro.md"><h3>快速入门</h3><p>十分钟上手 Tanex Script</p><span>tutorial/intro.md</span></a>
+              <a class="resource-card" href="#/docs?f=reference%2Findex.md"><h3>语言参考</h3><p>完整的语法和标准库文档</p><span>reference/index.md</span></a>
+              <a class="resource-card" href="#/docs?f=builtins%2Findex.md"><h3>API 参考</h3><p>内置函数与类型系统详解</p><span>builtins/index.md</span></a>
+              <a class="resource-card" href="#/docs?f=tutorial%2Findex.md"><h3>教程</h3><p>从零开始的实战教程</p><span>tutorial/index.md</span></a>
+            </div>
+
+            <div class="faq-block">
+              <h3>常见问题</h3>
+              <div class="faq-list">
+                <details class="faq-item" open>
+                  <summary>Tanex Script 是什么？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>一门面向元编程与嵌入场景的动态类型编程语言。核心特性是语法统一化（控制流即函数）、代码块一等公民、运算符重载协议、显式地址操作和精确十进制数值。</p><a class="inline-link" href="#/docs?f=faq%2Fgeneral.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+                <details class="faq-item">
+                  <summary>为什么 if、for 是函数不是关键字？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>所有控制结构都是标准库函数，参数里带 code 类型的代码块。语法规则因此极简一致，代码块能像值一样传递组合，也可以自己定义 retry、until 这类新控制结构。</p><a class="inline-link" href="#/docs?f=faq%2Fsyntax.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+                <details class="faq-item">
+                  <summary>import 和 -&gt; 有什么区别？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>import "lib" 生成 library 对象，命名空间隔离，访问要写 lib.member；-&gt; "lib" 直接把文件顶层声明展开到当前作用域，没有对象。</p><a class="inline-link" href="#/docs?f=faq%2Fstdlib.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+                <details class="faq-item">
+                  <summary>为什么行尾不能写反斜杠续行？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>反斜杠是二元整除运算符（n \ m），写在行尾会被解析为整除。换行本身只是空白，直接换行即可，不需要任何符号。</p><a class="inline-link" href="#/docs?f=faq%2Fsyntax.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+                <details class="faq-item">
+                  <summary>参数传递是传值还是传引用？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>传地址。函数内对参数赋值会直接修改调用方的变量。</p><a class="inline-link" href="#/docs?f=faq%2Fsyntax.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+                <details class="faq-item">
+                  <summary>标准库有哪些模块？<svg class="icon"><use href="#i-chevron-down"></use></svg></summary>
+                  <div class="faq-answer"><p>standard、maths、numeral_system、encoding.ascii、encoding.base_sixty_four、json、random、bit，共 8 个，均为纯 Tanex Script 实现。</p><a class="inline-link" href="#/docs?f=faq%2Fstdlib.md">查看该分类<svg class="icon"><use href="#i-arrow-up-right"></use></svg></a></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="install" class="section section-glow">
+          <div class="radial-glow" aria-hidden="true"></div>
+          <div class="grid-bg faded" aria-hidden="true"></div>
+          <div class="container">
+            <div class="cta">
+              <h2>30 秒跑起第一段脚本。</h2>
+              <p>Alpha 内测中，Windows 安装包或从源码构建，需要 Python 3.10+。不用注册，不用上传。</p>
+              <div class="install-box">
+                <div class="install-tabs" role="tablist" aria-label="安装命令">
+                  <button class="tab is-active" type="button" role="tab" aria-selected="true">运行</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false">编译</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false">REPL</button>
+                </div>
+                <div class="install-command">
+                  <span class="prompt">$</span>
+                  <code>python main.py hello.tsuc</code>
+                  <button class="icon-btn bordered" type="button" aria-label="复制这条命令" data-copy-nearby data-toast="已复制安装命令">
+                    <svg class="icon"><use href="#i-copy"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <ol class="cta-steps">
+                <li><span>1</span><code>git clone https://github.com/tanex-script/tanex-script.git</code><button class="icon-btn" type="button" aria-label="复制第 1 步命令" data-copy-nearby data-toast="已复制第 1 步命令"><svg class="icon"><use href="#i-copy"></use></svg></button></li>
+                <li><span>2</span><code>cd tanex-script/核心 &amp;&amp; pip install -r requirements.txt</code><button class="icon-btn" type="button" aria-label="复制第 2 步命令" data-copy-nearby data-toast="已复制第 2 步命令"><svg class="icon"><use href="#i-copy"></use></svg></button></li>
+                <li><span>3</span><code>python main.py hello.tsuc</code><button class="icon-btn" type="button" aria-label="复制第 3 步命令" data-copy-nearby data-toast="已复制第 3 步命令"><svg class="icon"><use href="#i-copy"></use></svg></button></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="docs-view" hidden></main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <span class="brand">
+                <img class="brand-mark" src="assets/logo.png" alt="" aria-hidden="true" width="32" height="32">
+                <span class="brand-name">Tanex Script</span>
+              </span>
+              <p>Tanex Script —— 一门面向中文开发者的脚本语言。</p>
+            </div>
+            <div class="footer-col">
+              <p class="footer-title">产品</p>
+              <ul>
+                <li><a href="#demo">演示</a></li>
+                <li><a href="#features">特性</a></li>
+                <li><a href="#examples">示例</a></li>
+                <li><a href="#reference-atlas">速查</a></li>
+                <li><a href="#benchmarks">基准</a></li>
+                <li><a href="#changelog">更新</a></li>
+                <li><a href="#/docs">文档</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <p class="footer-title">文档</p>
+              <ul>
+                <li><a href="#/docs">文档首页</a></li>
+                <li><a href="#/docs?f=tutorial%2Fintro.md">快速上手</a></li>
+                <li><a href="#/docs?f=reference%2Findex.md">语言参考</a></li>
+                <li><a href="#/docs?f=library%2Findex.md">标准库</a></li>
+                <li><a href="#/docs?f=using%2Findex.md">安装与使用</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <p class="footer-title">起步</p>
+              <ul>
+                <li><button type="button" data-copy="python main.py hello.tsuc" data-toast="已复制 run 命令">run</button></li>
+                <li><button type="button" data-copy="python main.py -f=hello.tsuc -c" data-toast="已复制 compile 命令">compile</button></li>
+                <li><button type="button" data-copy="python main.py -s" data-toast="已复制 repl 命令">repl</button></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© Tanex Script 贡献者 · 0.19.0 Alpha</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast-root"></div>
+  </body>
+</html>

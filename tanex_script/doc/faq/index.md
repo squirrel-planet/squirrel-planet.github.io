@@ -26,14 +26,14 @@
 **A**: 下载 Windows 安装包 `TanexScript_Setup.exe`，或从源码构建（需 Python 3.10+）：`pip install -r requirements.txt`。
 
 ### Q: 如何运行代码？
-**A**: 
+**A**:
 ```bash
 # 直接运行源码
-tanex run hello.tsuc
+tanex-script run hello.tsuc
 
 # 编译后运行
-tanex compile hello.tsuc -o hello.tscc
-tanex run hello.tscc
+tanex-script compile hello.tsuc -o hello.tscc
+tanex-script run hello.tscc
 ```
 
 ### Q: 为什么 `if`、`for` 是函数不是关键字？
@@ -43,20 +43,20 @@ tanex run hello.tscc
 - 可自定义新控制结构（如 `retry`、`until`）
 
 ### Q: `import` 和 `->` 有什么区别？
-**A**: 
-- `import "lib"`：生成 `Library` 句柄，命名空间隔离，访问需 `lib.member`
-- `-> "lib"`：直接展开文件所有顶层声明到当前作用域，无句柄
+**A**:
+- `import "lib"`：生成 `library` 对象，命名空间隔离，访问需 `lib.member`
+- `-> "lib"`：直接展开文件所有顶层声明到当前作用域，无对象
 
 ### Q: 为什么行尾不能写 `\` 续行？
 **A**: `\` 是**二元整除运算符** (`n \ m`)，行尾写 `\` 会被解析为整除。直接换行即可，无需任何符号。
 
 ### Q: 如何定义自定义类型并重载运算符？
-**A**: 
+**A**:
 ```tanexscript
-* Vec2 = type_type{};
-*** Vec2.initialize = [*self, *x, *y] => { self.x = x; self.y = y; };
-*** Vec2.string = [*self] => { $ "Vec2(" + self.x.string() + ", " + self.y.string() + ")"; };
-*** Vec2.addition = [*self, *other] => { $ Vec2{self.x + other.x, self.y + other.y}; };
+* my_tyoe = type_type{};
+*** my_type.initialize = [*self, *x, *y] => { self.x = x; self.y = y; };
+*** my_type.string = [*self] => { $ "Vec2(" + self.x.string() + ", " + self.y.string() + ")"; };
+*** my_type.addition = [*self, *other] => { $ Vec2{self.x + other.x, self.y + other.y}; };
 ```
 
 ### Q: 参数传递是传值还是传引用？
@@ -66,16 +66,16 @@ tanex run hello.tscc
 **A**: 使用尝试结构：
 ```tanexscript
 { risky(); } | *e : {
-    std.println("Error: " + e.what);
+    standard.print_line("Error: " + e.what);
 } : { $ "OK"; };
 ```
 
 ### Q: 如何在 Python 中嵌入 Tanex Script？
-**A**: 
+**A**:
 ```python
-from tanex.runtime.interpreter import TanexInterpreter
-interp = TanexInterpreter()
-result = interp.run_source('std.println("Hello")')
+from tanex.runtime.interpreter import tanex_script_interpreter
+interp = tanex_script_interpreter()
+result = interp.run_source('import "standard"; standard.println("Hello");')
 ```
 
 ### Q: 标准库有哪些模块？

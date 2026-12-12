@@ -8,21 +8,13 @@
 
 ```bash
 # 方式1：直接启动
-tanex repl
+tanex-script --shell
 
 # 方式2：通过 python 模块
-python -m tanex repl
+python -m tanex-script --shell
 
-# 方式3：带参数启动
-tanex repl --verbose
-```
-
-### 启动画面
-
-```
-Tanex Script REPL v1.0.0
-输入 :h 显示帮助，:q 退出
->>>
+# 方式3：短参数启动
+tanex-script -s
 ```
 
 ---
@@ -34,7 +26,7 @@ Tanex Script REPL v1.0.0
 - **单行输入**：以分号 `;` 结尾，按回车执行
 - **多行输入**：未以 `;` 结尾时自动续行，提示符变为 `... `
 - **取消当前输入**：`Ctrl+C` (不退出 REPL)
-- **退出 REPL**：`:q` 或 `Ctrl+D` (EOF)
+- **退出 REPL**：`Ctrl+D` 菜单 (EOF)
 
 ```tanex script
 >>> `1` + `2`;          # 单行，立即执行
@@ -57,41 +49,6 @@ yes
 
 ---
 
-## REPL 专用命令
-
-| 命令 | 说明 | 示例 |
-|------|------|------|
-| `:h` / `:help` | 显示帮助 | `:h` |
-| `:q` / `:quit` | 退出 REPL | `:q` |
-| `:ast` | 显示最后一条语句的 AST | `:ast` |
-| `:tokens` | 显示最后一条语句的 Token 列表 | `:tokens` |
-| `:vars` | 显示当前作用域所有变量 | `:vars` |
-| `:clear` | 清屏 | `:clear` |
-| `:history` | 显示历史输入 | `:history` |
-| `:load <file>` | 加载并执行文件 | `:load hello.tsuc` |
-| `:save <file>` | 保存历史到文件 | `:save session.tsuc` |
-| `:edit` | 用外部编辑器编辑多行输入 | `:edit` |
-
----
-
-## 内置常量 (REPL 特有)
-
-REPL 会话注入以下常量 (同脚本运行)：
-
-| 常量 | REPL 值 | 说明 |
-|------|---------|------|
-| `path` | `none` | REPL 无脚本文件 |
-| `program_path` | 解释器安装目录 | 如 `C:/Program Files/TanexScript` |
-| `args` | `[]` | REPL 下通常为空 |
-
-**用途**：在 REPL 中引用标准库相对路径资源：
-
-```tanex script
->>> import program_path + "/lib/extra.tsuc";
-```
-
----
-
 ## 历史与自动补全
 
 ### 历史文件
@@ -107,19 +64,7 @@ REPL 会话注入以下常量 (同脚本运行)：
 - 关键字补全：`if`、`for`、`import` 等
 - 成员补全：`std.` 按 Tab 显示 `standard_output` 等
 - 模块路径补全：`import "` 按 Tab 列出可用库
-
 ---
-
-## 多行编辑模式
-
-### `:edit` 命令
-
-```tanex script
->>> :edit
-# 打开外部编辑器 (由 EDITOR 环境变量决定，默认 notepad/vim)
-# 编辑完成保存退出后，自动作为多行输入执行
-```
-
 ### 手动多行输入
 
 ```tanex script
@@ -147,22 +92,12 @@ REPL 会话注入以下常量 (同脚本运行)：
 ## 示例会话
 
 ```bash
-$ tanex repl
-Tanex Script REPL v1.0.0
-输入 :h 显示帮助，:q 退出
 >>> import "standard" = *std;
->>> std.println("Hello REPL!");
+>>> std.print_line("Hello REPL!");
 Hello REPL!
 >>> * square = [*x] => { $ x * x; };
->>> square(`5);
-`25
->>> :vars
-square => Function
-std => Library
->>> :ast
-{"binary": {"operator": "*", "left": {"name": {"value": "x", ...}}, ...}}
->>> :q
-Bye!
+>>> square(5);
+25
 ```
 
 ---
@@ -172,9 +107,8 @@ Bye!
 | 问题 | 解决方案 |
 |------|----------|
 | 多行输入卡住 | 检查是否漏写分号 `;`；按 `Ctrl+C` 取消当前输入 |
-| 变量名冲突 | 使用 `:vars` 查看现有变量；重启 REPL (`:q` 后重新启动) |
 | 导入本地库失败 | 确保 `TANEX_LIB_PATH` 包含库目录；或用绝对路径 `import "/abs/path/lib"` |
-| 自动补全不工作 | 检查终端是否支持 Tab 补全；尝试 `tanex repl --verbose` 看调试信息 |
+| 自动补全不工作 | 检查终端是否支持 Tab 补全 |
 
 ---
 

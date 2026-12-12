@@ -32,14 +32,14 @@ if(条件, {成立代码块}, {不成立代码块});
 
 ```tanex script
 # 基本用法
-if(`5` > `3`, { $ "yes"; }, { $ "no"; });  # => "yes" #;
+if(5 > 3, { $ "yes"; }, { $ "no"; });  # => "yes" #;
 
 # 省略 else 分支
 if(flag, { do_something(); });  # flag 为真时执行
 
 # 嵌套 if
-if(cond1, {
-    if(cond2, { $ "both"; }, { $ "only1"; });
+if(cond, {
+    if(cond_two, { $ "both"; }, { $ "only1"; });
 }, { $ "neither"; });
 ```
 
@@ -47,19 +47,14 @@ if(cond1, {
 
 ```tanex script
 # 使用三目运算符链式
-* result = cond1 ? val1 : (cond2 ? val2 : val3);
-
-# 或使用 if 嵌套
-if(cond1, { $ val1; }, {
-    if(cond2, { $ val2; }, { $ val3; });
-});
+* result = cond1 ? val : (cond2 ? val_two : val_three);
 ```
 
 ---
 
 ## 2. `for` 遍历循环
 
-### 2.1 签名
+### 2.1 函数
 
 ```tanex script
 for(*循环变量声明, 可遍历值, {循环体代码块});
@@ -76,9 +71,8 @@ for(*循环变量声明, 可遍历值, {循环体代码块});
 
 ### 2.3 循环变量声明
 
-- 必须带 `*` 前缀：`* i`、`* item`
+- 必须带 `*` 前缀：`* i`、`* item`（显式声明）
 - 每轮迭代在**循环作用域**重新绑定（非重新声明）
-- 循环结束后变量保留最后一次绑定的值
 
 ### 2.4 示例
 
@@ -96,9 +90,9 @@ for(* ch, "abc", {
 
 # 索引遍历（配合 range 模式需自行实现）
 * i = `0;
-for(* _, [`0`..`5`], {  # 假设有范围语法，实际需用 while 或自定义
+for(* _, range(0, 5), {
     std.standard_output << i;
-    i = i + `1;
+    i = i + 1;
 });
 ```
 
@@ -106,15 +100,15 @@ for(* _, [`0`..`5`], {  # 假设有范围语法，实际需用 while 或自定�
 
 ```tanex script
 # break 退出循环
-for(* i, [`1`, `2`, `3`, `4`, `5`], {
-    i == `3 ? { break; } : {};
+for(* i, [1, 2, 3, 4, 5], {
+    i == 3 ? { break; } : {};
     std.standard_output << i;
 });
 # => 1 2 #;
 
 # contiune 跳过本轮
 for(* i, [`1`, `2`, `3`, `4`], {
-    i == `3 ? { contiune; } : {};
+    i == `3` ? { contiune; } : {};
     std.standard_output << i;
 });
 # => 1 2 4 #;

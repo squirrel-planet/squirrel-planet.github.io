@@ -4,7 +4,7 @@
 # 用法：python3 generate_tree.py   （在本目录或任意位置运行均可）
 import os, json, sys
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(os.path.abspath(__file__))
 
 
 def label(name):
@@ -42,8 +42,8 @@ def build(dirpath, rel):
     return pinned + folders + files
 
 
-tree = build(ROOT, "")
+tree = build(root, "")
 out = "window.DOC_TREE = " + json.dumps(tree, ensure_ascii=False, indent=2) + ";\n"
-with open(os.path.join(ROOT, "doc-tree.js"), "w", encoding="utf-8") as f:
+with open(os.path.join(root, "doc-tree.js"), "w", encoding="utf-8") as f:
     f.write(out)
 print("已生成 doc-tree.js：顶层", len(tree), "个节点")

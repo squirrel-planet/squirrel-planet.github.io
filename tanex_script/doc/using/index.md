@@ -23,10 +23,10 @@
 
 ```bash
 # Windows 安装包(含解释器、标准库、示例)
-# 下载：https://github.com/tanex-script/tanex-script/releases/latest/TanexScript_Setup.exe
+# 下载：https://github.com/sqirrel-planet/tanex-script/releases/latest/TanexScript_Setup.exe
 
 # 或从源码构建(需 Python 3.10+)
-git clone https://github.com/tanex-script/tanex-script.git
+git clone https://github.com/sqirrel-planet/tanex-script.git
 cd tanex-script/核心
 pip install -r requirements.txt
 python -m tanex --help
@@ -38,14 +38,10 @@ python -m tanex --help
 # 创建 hello.tsuc
 echo '@ # Hello World #; import "standard" = *std; std.standard_output << "Hello, Tanex Script!\n";' > hello.tsuc
 
-# 直接运行源码(内部自动编译)
-python -m tanex run hello.tsuc
+# 运行
+tanex-script -c -r hello.tsuc
 # =>
 # Hello, Tanex Script!
-
-# 或先编译再运行
-python -m tanex compile hello.tsuc -o hello.tscc
-python -m tanex run hello.tscc
 ```
 
 ---

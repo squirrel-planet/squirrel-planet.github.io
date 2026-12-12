@@ -19,7 +19,7 @@
 4. 点击安装，等待完成
 5. 打开新终端验证：
    ```cmd
-   tanex --version
+   tanex-script --version
    # Tanex Script 1.0.0
    ```
 
@@ -36,7 +36,7 @@
 
 | 组件 | 版本要求 |
 |------|----------|
-| Python | 3.10+ (推荐 3.11+) |
+| Python | 3.11+ (推荐 3.14+) |
 | pip | 最新版 |
 | Git | 任意版本 |
 
@@ -54,7 +54,7 @@ cd 核心
 pip install -r requirements.txt
 
 # 4. 验证构建
-python -m tanex --version
+python -m tanex-script --version
 # Tanex Script 1.0.0
 
 # 5. (可选) 运行测试套件
@@ -76,15 +76,15 @@ pip install -e 核心/
 
 ```bash
 # 版本信息
-tanex --version
+tanex-script --version
 # Tanex Script 1.0.0
 
 # 运行内置示例
-tanex run 核心/examples/hello.tsuc
-# Hello, Tanex Script!
+tanex-script 核心/examples/hello.tsuc
+# Hello World
 
 # 启动 REPL
-tanex repl
+tanex-script repl
 # Tanex Script REPL v1.0.0
 # >>> `1` + `2`;
 # `3
@@ -107,8 +107,8 @@ python -m pytest 核心/tests/test_language_core.py -v
 
 | 问题 | 解决方案 |
 |------|----------|
-| `tanex` 命令未找到 | 重启终端；检查 PATH 是否包含安装目录；手动添加 `C:\Program Files\TanexScript` 到 PATH |
-| Python 版本过低 | 升级至 Python 3.10+ |
+| `tanex-script` 命令未找到 | 重启终端；检查 PATH 是否包含安装目录；手动添加 `C:\Program Files\TanexScript` 到 PATH |
+| Python 版本过低 | 升级至 Python 3.11+ |
 | 依赖安装失败 | 升级 pip：`python -m pip install --upgrade pip`；使用国内镜像：`pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple` |
 | 权限错误(Windows) | 以管理员身份运行安装包；或安装到用户目录(无需管理员权限) |
 | 杀毒软件拦截 | 添加安装目录到白名单；或暂时关闭实时保护 |
@@ -121,7 +121,7 @@ python -m pytest 核心/tests/test_language_core.py -v
 
 ```
 TanexScript/
-├── tanex.exe              # 入口可执行文件(Windows)
+├── tanex-script.exe       # 入口可执行文件(Windows)
 ├── python311.dll          # Python 运行时
 ├── lib/
 │   ├── python3.11/        # 标准库
@@ -130,7 +130,7 @@ TanexScript/
 │   ├── bootstrap.tscc     # 引导库编译产物
 │   └── standard.tscl      # 标准库编译产物
 ├── examples/              # 示例程序
-├── docs/                  # 文档(本文档)
+├── docs/                  # 文档
 └── uninstall.exe          # 卸载程序
 ```
 

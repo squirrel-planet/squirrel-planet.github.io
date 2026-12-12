@@ -54,7 +54,7 @@
 | 中文术语 | 英文术语 | 定义 |
 |---------|---------|------|
 | 管道运算符 | Pipeline Operator | `|>` 首参注入，`n |> f` 等价 `f(n)`，右侧必须为函数引用，左结合 |
-| 预编译 | Precompilation | 静态字符串 import 路径解析、依赖收集、`.tsuc`→`.tscc` 编译阶段 |
+| 预编译 | Precompilation | `.tsuc`→`.tscc` 编译阶段 |
 
 ## G
 
@@ -127,7 +127,7 @@
 | 尝试结构 | Try Expression | `left | *err : catch : else` 错误捕获结构，唯一能拦截报错的语法 |
 | 类型对象 | Type Object | `type_type` 的实例，记录 `initialize`、`inherit`、特殊成员槽位、成员字典 |
 | 类型构造 | Type Construction | `Type{...}` 或 `Type(...)` 创建实例，调用 `initialize` |
-| 无符号整数 | Unsigned Integer | 原类型 `integer` 仅表示非负整数，负数由 `-` 一元运算符表示 |
+| 整数 | Integer | 原类型 `integer` 仅表示非负整数，负数由 `-` 一元运算符表示 |
 | 引用声明 | Reference Declaration | `** name` 声明引用变量，赋值必须为标识符，此后与目标共享存储单元 |
 | 运算符重载 | Operator Overloading | 通过在类型上注册特殊成员（`addition`、`greater` 等）自定义运算符行为 |
 | 真值判定 | Truthiness Test | 条件上下文中值的真假：`integer` 非零为真、实例调用 `boolean` 特殊成员、其余默认真 |
@@ -136,7 +136,7 @@
 | 作用域 | Scope | 变量名→地址的映射表，支持嵌套与父链查找 |
 | 赋值目标解析 | Assignment Target Resolution | 根据左侧 AST（名字/成员/下标/声明符）解析出写入地址 |
 | 字面量 | Literal | 源码中直接表示的固定值（整数、数字、字符串、布尔、none、nan、infinite） |
-| 自举库 | Bootstrap Library | `bootstrap.tsuc` 编译为 `bootstrap.tscc`，运行时最先加载，填充核心类型血肉 |
+| 引导库 | Bootstrap Library | `bootstrap.tsuc` 编译为 `bootstrap.tscc`，运行时最先加载，填充核心类型血肉 |
 | 标准库 | Standard Library | `standard_src/` 下的 `.tsuc` 源码，编译后随解释器分发，用户通过 `import "standard"` 引入 |
 | 标准输出 | Standard Output | `standard_output` 全局常量，作为 `<<` 左操作数的处理函数，透传字符码链表 |
 | 标准输入 | Standard Input | `standard_input` 全局常量，作为 `>>` 左操作数的处理函数，处理输入字符串 |

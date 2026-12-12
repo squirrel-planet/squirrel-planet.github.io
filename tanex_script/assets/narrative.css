@@ -1,0 +1,245 @@
+/* 首屏滚动叙事：Tanex Script → 缩小并迁到左上 → 换成「控制流是函数调用」→ 文案组与终端展开。
+   与 site.css 共用变量，不引入外部资源。 */
+
+.hero-narrative {
+  position: relative;
+  height: 100vh;
+  /* sticky 页头占流 60px，用负外边距抵消，让首屏正好一屏高、动画从滚动 0 开始 */
+  margin-top: calc(var(--header-h, 60px) * -1);
+  overflow: hidden;
+}
+
+.hero-narrative .radial-glow {
+  background: radial-gradient(680px at 50% 42%, rgba(56, 189, 248, 0.12), transparent 72%);
+}
+
+.story {
+  position: relative;
+  height: 100%;
+}
+
+.story-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* 内容区：用 inset 代替 padding，内部元素以内容区左上角为坐标原点 */
+.story-inner {
+  position: absolute;
+  inset: 104px clamp(20px, 5vw, 64px) 88px;
+}
+
+/* ---------- 标题 ---------- */
+
+.story-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;        /* 实际宽度由 JS 按内容宽比例写入 */
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.story-layer {
+  display: block;
+}
+
+/* 第二层文字叠在第一层上，不参与布局，因此不改变标题高度 */
+.story-layer-b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.story-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 10px;   /* 占位字号，真实值由 JS 按可用宽高计算 */
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  background: linear-gradient(120deg, #38bdf8 0%, #818cf8 58%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.story-line-brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.story-sub {
+  max-width: 100%;
+  margin-top: clamp(18px, 2vw, 28px);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- 终态展开的文案组 ---------- */
+
+.story-body {
+  position: absolute;
+  left: 0;
+  top: 0;            /* 由 JS 按缩小后标题的高度写入 */
+  width: min(46%, 470px);
+  will-change: transform, opacity;
+}
+
+.story-body .hero-subline {
+  max-width: none;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.story-body .install-box {
+  max-width: none;
+  margin-top: 22px;
+}
+
+.story-body .hero-actions {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.story-body .hero-facts {
+  margin-top: 18px;
+}
+
+/* ---------- 右侧终端 ---------- */
+
+.story-terminal {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(48%, 620px);
+  will-change: transform, opacity;
+}
+
+.story-terminal .terminal-body {
+  height: clamp(240px, 46vh, 420px);
+}
+
+/* ---------- 滚动提示 ---------- */
+
+.story-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+}
+
+.story-cue i {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--signal), transparent);
+  transform-origin: top center;
+  animation: storyCue 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes storyCue {
+  0% { transform: scaleY(0.15); opacity: 0.15; }
+  45% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- 窄屏：不做 pin，回到静态流式布局 ---------- */
+
+@media (max-width: 900px) {
+  .hero-narrative,
+  .story {
+    height: auto;
+    min-height: 0;
+  }
+
+  .story-stage {
+    position: static;
+  }
+
+  .story-inner {
+    position: static;
+    inset: auto;
+    padding: 88px 20px 56px;
+  }
+
+  .story-head {
+    position: static;
+    width: auto !important;
+    transform: none !important;
+  }
+
+  /* 窄屏只保留新标题，旧标题层不参与布局 */
+  .story-head #storyA {
+    display: none;
+  }
+
+  .story-head .story-line {
+    width: auto;
+    white-space: normal;
+    font-size: clamp(30px, 9vw, 46px) !important;
+    letter-spacing: -0.03em;
+  }
+
+  .story-head .story-sub {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .story-layer-b {
+    position: static;
+  }
+
+  .story-body {
+    position: static;
+    top: auto !important;
+    width: auto;
+    margin-top: 28px;
+    transform: none !important;
+  }
+
+  .story-body .hero-subline {
+    font-size: 15px;
+  }
+
+  .story-body .install-box {
+    margin-top: 20px;
+  }
+
+  .story-terminal {
+    position: static;
+    translate: none;
+    width: auto;
+    margin-top: 32px;
+    transform: none !important;
+  }
+
+  .story-terminal .terminal-body {
+    height: 300px;
+  }
+
+  .story-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-cue i {
+    animation: none;
+  }
+}

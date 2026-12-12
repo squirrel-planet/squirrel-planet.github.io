@@ -1,25 +1,25 @@
 # Tanex Script 文档
 
-> **版本**：1.0.0  
-> **适用语言版本**：Tanex Script 1.x  
-> **最后更新**：2025-01-15  
+> **版本**：1.0.0
+> **适用语言版本**：Tanex Script 1.x
+> **最后更新**：2025-01-15
 
 ---
 
 ## 文档章节
 
-| 章节 | 说明 | 对应 Python 文档 |
-|------|------|------------------|
-| [whatsnew/](whatsnew/) | 版本更新记录 | [What's New](https://docs.python.org/zh-cn/3.16/whatsnew/) |
-| [tutorial/](tutorial/) | 教程 | [Tutorial](https://docs.python.org/zh-cn/3.16/tutorial/) |
-| [builtins/](builtins/) | 内置对象参考 | [Built-in Types](https://docs.python.org/zh-cn/3.16/library/stdtypes.html) |
-| [library/](library/) | 标准库参考 | [Library Reference](https://docs.python.org/zh-cn/3.16/library/) |
-| [reference/](reference/) | 语言参考 | [Language Reference](https://docs.python.org/zh-cn/3.16/reference/) |
-| [using/](using/) | 安装与使用 | [Using Python](https://docs.python.org/zh-cn/3.16/using/) |
-| [howto/](howto/) | 专题指南 | [HOWTOs](https://docs.python.org/zh-cn/3.16/howto/) |
-| [extending/](extending/) | 扩展与嵌入 (Python API) | [Extending](https://docs.python.org/zh-cn/3.16/extending/) |
-| [faq/](faq/) | 常见问题 | [FAQ](https://docs.python.org/zh-cn/3.16/faq/) |
-| [deprecations/](deprecations/) | 废弃项清单 | [Deprecations](https://docs.python.org/zh-cn/3.16/deprecations/) |
+| 章节 | 说明 |
+|------|------|
+| [whatsnew/](whatsnew/) | 版本更新记录 |
+| [tutorial/](tutorial/) | 教程 |
+| [builtins/](builtins/) | 内置对象参考 |
+| [library/](library/) | 标准库参考 |
+| [reference/](reference/) | 语言参考 |
+| [using/](using/) | 安装与使用 |
+| [howto/](howto/) | 专题指南 |
+| [extending/](extending/) | 扩展与嵌入 (Python API) |
+| [faq/](faq/) | 常见问题 |
+| [deprecations/](deprecations/) | 废弃项清单 |
 
 ---
 
@@ -33,7 +33,7 @@
 
 ### 语言使用者
 - [语言参考：词法](reference/lexical.md) — 编码、标识符、字面量、运算符、注释、注解
-- [语言参考：类型系统](reference/types.md) — Integer/Number/String/Boolean/List/Code/Type_Type 等
+- [语言参考：类型系统](reference/types.md) — integer/number/string/boolean/list/code/type_type 等
 - [语言参考：表达式](reference/expressions.md) — 运算符优先级、求值顺序、特殊形式
 - [语言参考：语句](reference/statements.md) — 声明、赋值、导入、零元、错误处理
 - [语言参考：函数](reference/functions.md) — 定义、参数传递、闭包、高阶函数
@@ -49,8 +49,8 @@
 - [语言参考：运行时内部](reference/runtime_internals.md) — 启动流程、引导库初始化、核心类型填充
 
 ### 维护者 / 贡献者
-- [版本更新记录](whatsnew/) — 1.0.0 基线、后续增量
-- [废弃项清单](deprecations/) — 无废弃语法（已冻结）、潜在未来废弃预警
+- [版本更新记录](whatsnew/)
+- [废弃项清单](deprecations/)
 - [FAQ](faq/) — 常见语法陷阱、语义陷阱、最佳实践
 
 ---
@@ -70,8 +70,8 @@
 
 ## 相关资源
 
-- [GitHub 仓库](https://github.com/tanex-script/tanex-script) — 源码、Issues、PR
-- [安装包下载](https://github.com/tanex-script/tanex-script/releases) — Windows Setup.exe
+- [GitHub 仓库](https://github.com/sqirrel-planet/tanex-script) — 源码、Issues、PR
+- [安装包下载](https://github.com/sqirrel-planet/tanex-script/releases) — Windows Setup.exe
 - [术语对照表](glossary.md) — 120+ 术语中英对照
 - [全局索引](genindex.md) — 所有函数、类型、术语检索
 - [模块索引](modindex.md) — 标准库模块列表
